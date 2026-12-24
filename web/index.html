@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF 伴读</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4532a'/%3E%3Cpath d='M9 8h11a3 3 0 0 1 3 3v13H12a3 3 0 0 0-3 3V8zm3 4v2h8v-2h-8zm0 4v2h8v-2h-8z' fill='%23fffaf2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#b4532a"/>
+        <path d="M9 8h11a3 3 0 0 1 3 3v13H12a3 3 0 0 0-3 3V8zm3 4v2h8v-2h-8zm0 4v2h8v-2h-8z" fill="#fffaf2"/>
+      </svg>
+      <span>PDF 伴读</span>
+    </div>
+    <button class="btn ghost" id="homeBtn" hidden title="返回首页，选择已加载的书籍">← 首页</button>
+    <label class="btn ghost" id="openBtn" title="选择英文 PDF">
+      打开 PDF
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+    </label>
+    <div id="bookTitle" class="book-title"></div>
+    <div class="spacer"></div>
+    <div class="status-cluster">
+      <span class="pill" id="ttsStatus" data-state="loading" title="语音合成模型状态">
+        <i class="dot"></i><span class="pill-label">语音</span>
+      </span>
+      <span class="pill" id="llmStatus" data-state="loading" title="本地中文解释模型状态">
+        <i class="dot"></i><span class="pill-label">解释</span>
+      </span>
+    </div>
+    <button class="btn icon" id="settingsBtn" title="设置" aria-label="设置">⚙</button>
+  </header>
+
+  <main>
+    <section id="welcome">
+      <div class="welcome-inner">
+        <h1>让英文原版书<span>读给你听</span></h1>
+        <p class="welcome-sub">打开英文 PDF，自动逐句朗读、高亮当前句子并跟随滚动；朗读时在句子旁给出中文翻译、语法点和重点词汇。全程本地运行。</p>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="welcomeFileInput" accept="application/pdf,.pdf" hidden>
+          <div class="dz-icon">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+            </svg>
+          </div>
+          <div class="dz-title">点击选择，或把 PDF 拖到这里</div>
+          <div class="dz-hint">第一次打开会解析文本与句子坐标（几秒钟），之后秒开</div>
+        </label>
+        <div id="recentSection" hidden>
+          <div class="section-label">最近阅读</div>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewer" hidden>
+      <div id="pages"></div>
+    </section>
+  </main>
+
+  <!-- Floating explanation panel -->
+  <aside id="explainPanel" hidden aria-live="polite">
+    <div class="panel-head">
+      <div class="panel-kicker">
+        <span class="kicker-dot"></span>本句精读
+      </div>
+      <button id="panelClose" class="panel-close" title="关闭 (Esc)" aria-label="关闭解释面板">×</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+    <div class="panel-foot" id="panelFoot" hidden>
+      <span id="panelCountdown"></span>
+      <button id="panelNextBtn" class="btn small primary">继续下一句</button>
+    </div>
+  </aside>
+
+  <!-- Player bar -->
+  <footer id="player" hidden>
+    <div class="player-progress"><i id="progressFill"></i></div>
+    <button class="ctrl" id="prevBtn" title="上一句 (←)" aria-label="上一句">⏮</button>
+    <button class="ctrl primary" id="playBtn" title="播放 / 暂停 (空格)" aria-label="播放或暂停"><span id="playIcon">▶</span></button>
+    <button class="ctrl" id="nextBtn" title="下一句 (→)" aria-label="下一句">⏭</button>
+    <div class="now">
+      <div class="now-meta">
+        <span id="posText">第 1 / 1 句</span>
+        <span id="phaseText" class="phase-text"></span>
+      </div>
+      <div class="now-text" id="nowText"></div>
+    </div>
+    <select id="speedQuick" class="mini-select" title="语速">
+      <option value="0.75">0.75x</option>
+      <option value="1">1.0x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+    </select>
+    <button class="ctrl text" id="explainToggle" title="显示 / 关闭解释面板 (E)">译</button>
+  </footer>
+
+  <!-- Settings popover -->
+  <div id="settingsPop" class="popover" hidden>
+    <div class="pop-row">
+      <label for="voiceSel">朗读音色</label>
+      <select id="voiceSel"></select>
+    </div>
+    <div class="pop-row">
+      <label for="rateSel">语速</label>
+      <select id="rateSel">
+        <option value="0.75">0.75x 慢速</option>
+        <option value="1">1.0x 正常</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+      </select>
+    </div>
+    <div class="pop-divider"></div>
+    <label class="pop-check">
+      <input type="checkbox" id="optExplain" checked>
+      <span>朗读时显示中文解释</span>
+    </label>
+    <label class="pop-check" id="grammarRow">
+      <input type="checkbox" id="optGrammar" checked>
+      <span>生成语法点解释（关闭可加快生成，只保留翻译和重点词汇）</span>
+    </label>
+    <div class="cache-box" id="bulkExplainBox" hidden>
+      <div class="pop-divider"></div>
+      <div class="cache-head">
+        <span>提前缓存解释</span>
+        <span class="cache-count" id="bulkExplainCount">已缓存 0 / 0 句</span>
+      </div>
+      <div class="cache-bar"><i id="bulkExplainFill"></i></div>
+      <div class="cache-actions">
+        <button class="btn small primary" id="bulkExplainBtn" type="button">预下载剩余解释</button>
+        <button class="btn small" id="bulkExplainStop" type="button" hidden>停止</button>
+      </div>
+      <p class="pop-hint" id="bulkExplainHint"></p>
+    </div>
+    <label class="pop-check">
+      <input type="checkbox" id="optPause">
+      <span>读完一句后暂停，等解释面板隐藏再继续</span>
+    </label>
+    <div class="pop-row" id="delayRow" hidden>
+      <label for="optDelay">面板停留 <b id="optDelayVal">5</b> 秒</label>
+      <input type="range" id="optDelay" min="1" max="15" step="1" value="5">
+    </div>
+    <p class="pop-hint" id="modeHint"></p>
+    <div class="pop-divider"></div>
+    <div class="pop-hint-list">
+      <div><kbd>空格</kbd> 播放 / 暂停</div>
+      <div><kbd>←</kbd> <kbd>→</kbd> 上一句 / 下一句</div>
+      <div><kbd>E</kbd> 显示 / 隐藏解释　<kbd>Esc</kbd> 关闭面板</div>
+    </div>
+  </div>
+
+  <div id="dropOverlay" hidden>松开鼠标，打开这份 PDF</div>
+  <div id="toast" class="toast" hidden></div>
+
+  <audio id="audio" preload="auto"></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>

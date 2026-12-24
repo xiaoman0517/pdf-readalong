@@ -1,0 +1,22 @@
+{
+  "label": "开源 · 英文女声 · 温柔讲故事 (CC0)",
+  "dataset": "RPGForgeAI/librivox-character-voices",
+  "dataset_id": "N7zwl7HD2TNCLUin7uOS7",
+  "source_url": "https://huggingface.co/datasets/RPGForgeAI/librivox-character-voices",
+  "audio_url": "https://hf-mirror.com/datasets/RPGForgeAI/librivox-character-voices/resolve/main/data/N7zwl7HD2TNCLUin7uOS7.wav",
+  "license": "cc0-1.0",
+  "source": "LibriVox drama",
+  "book": "Children's Classics in Dramatic Form",
+  "reader": null,
+  "speaker": null,
+  "gender": "female",
+  "age": "adult",
+  "delivery": "read",
+  "description": "Gentle, mature female voice with a warm, measured storyteller cadence",
+  "style": [
+    "gentle",
+    "warm"
+  ],
+  "duration_s": 19.68,
+  "sample_rate": 24000
+}

@@ -1,0 +1,25 @@
+{
+  "label": "开源 · 英文女声 · 英式低沉 (CC BY 4.0)",
+  "dataset": "RPGForgeAI/librivox-character-voices",
+  "dataset_id": "rLEIhyhkHEoH7ZfozvdvG",
+  "source_url": "https://huggingface.co/datasets/RPGForgeAI/librivox-character-voices",
+  "audio_url": "https://hf-mirror.com/datasets/RPGForgeAI/librivox-character-voices/resolve/main/data/rLEIhyhkHEoH7ZfozvdvG.wav",
+  "license": "cc-by-4.0",
+  "source": "VCTK",
+  "book": null,
+  "reader": null,
+  "speaker": "p229",
+  "gender": "female",
+  "age": null,
+  "delivery": "read",
+  "description": "Low and warm. English accent.",
+  "style": [
+    "deep",
+    "warm",
+    "british",
+    "alto",
+    "english"
+  ],
+  "duration_s": 23.87,
+  "sample_rate": 24000
+}

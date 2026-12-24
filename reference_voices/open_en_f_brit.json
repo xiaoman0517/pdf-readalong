@@ -1,0 +1,22 @@
+{
+  "label": "开源 · 英文女声 · 英式清晰 (CC0)",
+  "dataset": "RPGForgeAI/librivox-character-voices",
+  "dataset_id": "1sSdhMEt5QO8LsKdh4A3Y",
+  "source_url": "https://huggingface.co/datasets/RPGForgeAI/librivox-character-voices",
+  "audio_url": "https://hf-mirror.com/datasets/RPGForgeAI/librivox-character-voices/resolve/main/data/1sSdhMEt5QO8LsKdh4A3Y.wav",
+  "license": "cc0-1.0",
+  "source": "LibriVox drama",
+  "book": "Alice's Adventures in Wonderland",
+  "reader": "Kara Shallenberg (1969-2023)",
+  "speaker": null,
+  "gender": "female",
+  "age": "adult",
+  "delivery": "read",
+  "description": "A crisp, proper mature female voice with precise diction, an English accent, and a haughty, deliberate cadence",
+  "style": [
+    "british",
+    "haughty"
+  ],
+  "duration_s": 18.04,
+  "sample_rate": 24000
+}

@@ -1,0 +1,22 @@
+{
+  "label": "开源 · 英文男声 · 低沉学者 (CC0)",
+  "dataset": "RPGForgeAI/librivox-character-voices",
+  "dataset_id": "zmwhiZpCHuKFtMNcquKAA",
+  "source_url": "https://huggingface.co/datasets/RPGForgeAI/librivox-character-voices",
+  "audio_url": "https://hf-mirror.com/datasets/RPGForgeAI/librivox-character-voices/resolve/main/data/zmwhiZpCHuKFtMNcquKAA.wav",
+  "license": "cc0-1.0",
+  "source": "LibriVox drama",
+  "book": "Whose Body? (Version 3 - dramatic reading)",
+  "reader": "Wendykatzhiller",
+  "speaker": null,
+  "gender": "male",
+  "age": "adult",
+  "delivery": "read",
+  "description": "Measured, scholarly baritone with a steady pace and articulate, composed delivery",
+  "style": [
+    "deep",
+    "calm"
+  ],
+  "duration_s": 15.52,
+  "sample_rate": 24000
+}

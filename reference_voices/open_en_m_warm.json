@@ -1,0 +1,22 @@
+{
+  "label": "开源 · 英文男声 · 沉稳男中音 (CC0)",
+  "dataset": "RPGForgeAI/librivox-character-voices",
+  "dataset_id": "MBQ7meG2NLrQaRlkuxLl-",
+  "source_url": "https://huggingface.co/datasets/RPGForgeAI/librivox-character-voices",
+  "audio_url": "https://hf-mirror.com/datasets/RPGForgeAI/librivox-character-voices/resolve/main/data/MBQ7meG2NLrQaRlkuxLl-.wav",
+  "license": "cc0-1.0",
+  "source": "LibriVox drama",
+  "book": "Little Lord Fauntleroy",
+  "reader": "Robert Harder",
+  "speaker": null,
+  "gender": "male",
+  "age": "adult",
+  "delivery": "read",
+  "description": "Measured, clear, middle-aged male voice with a slight gravelly edge and a calm, deliberate cadence",
+  "style": [
+    "gravelly",
+    "calm"
+  ],
+  "duration_s": 19.32,
+  "sample_rate": 24000
+}

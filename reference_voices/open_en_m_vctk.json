@@ -1,0 +1,25 @@
+{
+  "label": "开源 · 英文男声 · 英式深沉 (CC BY 4.0)",
+  "dataset": "RPGForgeAI/librivox-character-voices",
+  "dataset_id": "2nSVJTsy9-yrBtbPuVsDz",
+  "source_url": "https://huggingface.co/datasets/RPGForgeAI/librivox-character-voices",
+  "audio_url": "https://hf-mirror.com/datasets/RPGForgeAI/librivox-character-voices/resolve/main/data/2nSVJTsy9-yrBtbPuVsDz.wav",
+  "license": "cc-by-4.0",
+  "source": "VCTK",
+  "book": null,
+  "reader": null,
+  "speaker": "p232",
+  "gender": "male",
+  "age": null,
+  "delivery": "read",
+  "description": "Deep and steady. English accent.",
+  "style": [
+    "deep",
+    "calm",
+    "british",
+    "baritone",
+    "english"
+  ],
+  "duration_s": 23.5,
+  "sample_rate": 24000
+}
